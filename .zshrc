@@ -1,6 +1,13 @@
 # vim: set ts=4 sw=4 sts=4 noexpandtab:
 
 ZVM_INIT_MODE=sourcing
+# zsh-autosuggestionsがvi-find-*をラップすると、zsh-vi-mode(#412以降)の
+# df<char>等がfindできずxと同じ挙動になるので除外する
+# (定義済みだとデフォルト値が入らないので、デフォルト値も列挙)
+ZSH_AUTOSUGGEST_IGNORE_WIDGETS=(
+	orig-\* beep run-help set-local-history which-command yank yank-pop zle-\*
+	vi-find-\*
+)
 eval "$(sheldon source)"
 eval "$(direnv hook zsh)"
 
