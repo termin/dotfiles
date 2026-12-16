@@ -185,25 +185,13 @@ let mapleader = ";"
 noremap <F1> <Nop>
 inoremap <F1> <Nop>
 
-" cf. 『端末の Vim でも Alt キーを使う - 永遠に未完成』 http://d.hatena.ne.jp/thinca/20101215/1292340358
-if has('mac') && !has('gui_running')
-  " Use meta keys in console.
-  function! s:use_meta_keys()  " {{{
-    for i in map(
-    \   range(char2nr('a'), char2nr('z'))
-    \ + range(char2nr('A'), char2nr('Z'))
-    \ + range(char2nr('0'), char2nr('9'))
-    \ , 'nr2char(v:val)')
-      " <ESC>O do not map because used by arrow keys.
-      if i != 'O'
-        execute 'nmap <ESC>' . i '<M-' . i . '>'
-      endif
-    endfor
-  endfunction  " }}}
-
-  call s:use_meta_keys()
-  " map <NUL> <C-Space>
-  " map! <NUL> <C-Space>
+" 端末で <M-x> を使うために keyprotocol を設定する.
+" Rex は modifyOtherKeys (既定の xterm:mok2) に対応せず Alt を ESC 前置で送るが,
+" kitty keyboard protocol には対応しているのでそちらを使う.
+" 以前は nmap <ESC>x <M-x> を全文字に定義していたが, 起動時の端末応答
+" (<ESC>P で始まる DCS) を食って最初の打鍵が効かなくなったので廃止した.
+if exists('+keyprotocol')
+  set keyprotocol^=xterm-rex:kitty
 endif
 
 " let $MYVIMRC = ""
